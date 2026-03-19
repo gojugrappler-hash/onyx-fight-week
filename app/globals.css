@@ -1,26 +1,74 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
+/* ── ONYX Design Tokens ───────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0a0a;
+  --surface: #111111;
+  --surface-2: #1a1a1a;
+  --border: rgba(255,255,255,0.08);
+  --foreground: #f0f0f0;
+  --muted: rgba(255,255,255,0.45);
+  --primary: #C9A84C;
+  --primary-dim: rgba(201,168,76,0.12);
+  --primary-border: rgba(201,168,76,0.25);
+  --danger: #ef4444;
+  --danger-dim: rgba(239,68,68,0.08);
+  --glass-blur: blur(20px);
+  --glass-bg: rgba(255,255,255,0.03);
+  --radius: 1rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(201,168,76,0.06) 0%, transparent 70%),
+              var(--background);
 }
+
+/* ── Glass Cards ─────────────────────────────────────────────── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* ── Gold Glow ───────────────────────────────────────────────── */
+.gold-glow {
+  box-shadow: 0 0 24px rgba(201,168,76,0.15), 0 0 48px rgba(201,168,76,0.05);
+}
+
+.gold-text { color: var(--primary); }
+
+/* ── Noise Texture Overlay ───────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ── Phase color utility classes ─────────────────────────────── */
+.phase-hydration  { color: #60a5fa; border-color: rgba(96,165,250,0.25); background: rgba(96,165,250,0.05); }
+.phase-electrolytes { color: #facc15; border-color: rgba(250,204,21,0.25); background: rgba(250,204,21,0.05); }
+.phase-carbs      { color: #fb923c; border-color: rgba(251,146,60,0.25); background: rgba(251,146,60,0.05); }
+.phase-protein    { color: #f87171; border-color: rgba(248,113,113,0.25); background: rgba(248,113,113,0.05); }
+.phase-rest       { color: #a78bfa; border-color: rgba(167,139,250,0.25); background: rgba(167,139,250,0.05); }
+.phase-pre-fight  { color: var(--primary); border-color: var(--primary-border); background: var(--primary-dim); }

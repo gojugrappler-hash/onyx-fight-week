@@ -1,7 +1,8 @@
-import type { NextConfig } from "next";
+﻿import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // All pages are client-side rendered — no static export
+  // Avoids serialization issues with event handlers in Server Components
 };
 
 export default nextConfig;
